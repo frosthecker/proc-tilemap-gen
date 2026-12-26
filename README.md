@@ -3,7 +3,7 @@
 
 A lightweight, `@tool`-enabled Godot 4.3+ editor addon (`ProcTileMap2D`) that generates multi-layered 2D islands, coasts, and biomes directly inside the Godot viewport or at runtime using `TileMapLayer` and `FastNoiseLite`.
 
-👉 **[Download & Support on itch.io]([https://itch.io](https://frosthecker.itch.io/proc-tilemap-generator-godot4))**
+👉 **[Download & Support on itch.io]([https://frosthecker.itch.io/proc-tilemap-generator-godot4])**
 
 ## Features
 <img width="468" height="351" alt="ezgif com-gif-maker" src="https://github.com/user-attachments/assets/e75764fc-7b4f-473a-84d3-b059db6e1873" />
