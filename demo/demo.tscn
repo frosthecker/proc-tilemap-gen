@@ -1,0 +1,95 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://demo/placeholder_tileset.png" id="1_tiles"]
+[ext_resource type="Script" path="res://addons/proc_tilemap_gen/proc_tilemap_2d.gd" id="2_proc"]
+[ext_resource type="Script" path="res://demo/demo_controls.gd" id="3_controls"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_demo"]
+texture = ExtResource("1_tiles")
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 1
+
+[sub_resource type="TileSet" id="TileSet_demo"]
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Sand"
+terrain_set_0/terrain_0/color = Color(0.89, 0.78, 0.5, 1)
+terrain_set_0/terrain_1/name = "Grass"
+terrain_set_0/terrain_1/color = Color(0.36, 0.68, 0.32, 1)
+sources/0 = SubResource("TileSetAtlasSource_demo")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toolbar"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.09, 0.11, 0.15, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Demo" type="Node2D"]
+script = ExtResource("3_controls")
+
+[node name="WaterLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_set = SubResource("TileSet_demo")
+
+[node name="SandLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_set = SubResource("TileSet_demo")
+
+[node name="GrassLayer" type="TileMapLayer" parent="."]
+texture_filter = 1
+tile_set = SubResource("TileSet_demo")
+
+[node name="ProcTileMap2D" type="Node2D" parent="." node_paths=PackedStringArray("water_layer", "sand_layer", "grass_layer")]
+script = ExtResource("2_proc")
+water_layer = NodePath("../WaterLayer")
+sand_layer = NodePath("../SandLayer")
+grass_layer = NodePath("../GrassLayer")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(512, 512)
+zoom = Vector2(0.6, 0.6)
+
+[node name="DemoUI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Toolbar" type="PanelContainer" parent="DemoUI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 356.0
+offset_bottom = 72.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_toolbar")
+
+[node name="Buttons" type="HBoxContainer" parent="DemoUI/Toolbar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GenerateButton" type="Button" parent="DemoUI/Toolbar/Buttons"]
+custom_minimum_size = Vector2(154, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Generate Map"
+tooltip_text = "Generate the map while the demo is running."
+
+[node name="ClearButton" type="Button" parent="DemoUI/Toolbar/Buttons"]
+custom_minimum_size = Vector2(154, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear Map"
+tooltip_text = "Clear all cells from the water, sand, and grass layers."
+
+[connection signal="pressed" from="DemoUI/Toolbar/Buttons/GenerateButton" to="." method="_on_generate_button_pressed"]
+[connection signal="pressed" from="DemoUI/Toolbar/Buttons/ClearButton" to="ProcTileMap2D" method="clear_map"]
